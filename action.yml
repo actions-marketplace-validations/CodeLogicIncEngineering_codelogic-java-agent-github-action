@@ -1,16 +1,16 @@
-name: 'CodeLogic Java Agent'
-description: 'Scans Java artifacts into your '
+name: 'Lineai Java Agent'
+description: 'Scans Java artifacts into your Lineai server.'
 
 branding:
   icon: 'share-2'
   color: 'blue'
 
 inputs:
-  codelogic_host:
-    description: 'The host address of the CodeLogic instance without the "/codelogic/ui/" part.'
+  lineai_host:
+    description: 'The host address of the Lineai instance (e.g. https://mycompany.app.lineai.net), with no path suffix — the agent appends the API mount point (/api) itself.'
     required: true
   agent_uuid:
-    description: 'The UUID of the Agent in CodeLogic.'
+    description: 'The UUID of the Agent in Lineai.'
     required: true
   agent_password:
     description: 'The password for the agent.'
@@ -54,7 +54,7 @@ inputs:
 
 runs:
   using: 'docker'
-  image: docker://public.ecr.aws/codelogic.com/codelogic_java:latest
+  image: docker://lineaipublic.azurecr.io/lineai_java:latest
   args: [
     "analyze",
     "-t scan",
@@ -68,9 +68,8 @@ runs:
     "${{ inputs.expunge_scan_sessions == 'true' && '-e' || '' }}"
   ]
   env:
-    CODELOGIC_HOST: ${{ inputs.codelogic_host }}
+    LINEAI_HOST: ${{ inputs.lineai_host }}
     AGENT_UUID: ${{ inputs.agent_uuid }}
     AGENT_PASSWORD: ${{ inputs.agent_password }}
     SCAN_PATH_DEPTH: ${{ inputs.scan_path_depth }}
     JAVA_OPTS: ${{ inputs.java_opts }}
-
